@@ -1,0 +1,57 @@
+[package]
+name = "smartdrop-rs"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+
+[[bin]]
+name = "smartdrop-rs"
+path = "src/bin/main.rs"
+test = false
+
+[features]
+default = []
+# ONLY for Wokwi. This enables serial-injected fake backend approval.
+# Never enable this feature on physical hardware.
+wokwi-sim = []
+
+[target.'cfg(target_arch = "riscv32")'.dependencies]
+esp-hal = { version = "=1.2.2", features = ["defmt", "esp32c3", "unstable"] }
+esp-rtos = { version = "0.4.0", features = ["defmt", "embassy", "esp-alloc", "esp-radio", "esp32c3"] }
+esp-radio = { version = "1.0.0-beta.1", features = ["defmt", "esp-alloc", "esp32c3", "unstable", "wifi"] }
+esp-alloc = { version = "0.11.0", features = ["defmt", "esp32c3"] }
+esp-bootloader-esp-idf = { version = "0.6.0", features = ["defmt", "esp32c3"] }
+
+# esp-rtos supplies the Embassy RTOS platform; do not enable platform-riscv32 (bare-metal WFI).
+embassy-executor = { version = "0.10.0", features = ["defmt"] }
+embassy-time = { version = "0.5.0", features = ["defmt"] }
+embassy-net = { version = "0.9.1", features = ["defmt", "dhcpv4", "dns", "medium-ethernet", "tcp", "udp"] }
+embedded-hal = "1.0.0"
+embedded-graphics = { version = "0.8.1", default-features = false }
+ssd1306 = { version = "0.10.0", default-features = false, features = ["graphics"] }
+embedded-io = { version = "0.7.1", features = ["defmt"] }
+embedded-io-async = { version = "0.7.0", features = ["defmt"] }
+defmt = "1.0.1"
+panic-rtt-target = { version = "0.2.0", features = ["defmt"] }
+rtt-target = { version = "0.6.2", features = ["defmt"] }
+critical-section = "1.2.0"
+static_cell = "2.1.1"
+
+[target.'cfg(target_arch = "riscv32")'.dev-dependencies]
+embedded-test = { version = "0.7.1", features = ["defmt", "embassy-010", "external-executor"] }
+
+[profile.dev]
+opt-level = "s"
+
+[profile.release]
+codegen-units = 1
+debug = 2
+lto = "fat"
+opt-level = "s"
+
+[dependencies]
+locker-core = { path = "crates/locker-core" }
+
+[workspace]
+members = ["crates/locker-core", "crates/locker-wasm"]
+resolver = "3"

@@ -34,3 +34,5 @@ api.http
 # Local API request files
 api-requests/*.http
 !api-requests/*.http.example
+# Generated browser Rust/WASM artifact (rebuild with scripts/build-locker-wasm.*)
+frontend/admin-dashboard/public/wasm/locker_core.wasm

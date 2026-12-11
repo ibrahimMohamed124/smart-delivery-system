@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "author": "SmartDrop Graduation Project",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-c3-devkitm-1", "id": "esp", "top": 20, "left": 15, "attrs": {} },
+    { "type": "board-ssd1306", "id": "oled", "top": -135, "left": 360, "attrs": { "i2cAddress": "0x3c" } },
+    { "type": "wokwi-slide-switch", "id": "door1", "top": 20, "left": 315, "attrs": { "value": "", "bounce": "0" } },
+    { "type": "wokwi-slide-switch", "id": "door2", "top": 105, "left": 315, "attrs": { "value": "", "bounce": "0" } },
+    { "type": "wokwi-slide-switch", "id": "door3", "top": 190, "left": 315, "attrs": { "value": "", "bounce": "0" } },
+    { "type": "wokwi-resistor", "id": "rlock1", "top": 315, "left": 150, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "rlock2", "top": 355, "left": 150, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "rlock3", "top": 395, "left": 150, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "lock1", "top": 315, "left": 245, "attrs": { "color": "red", "label": "LOCK 1" } },
+    { "type": "wokwi-led", "id": "lock2", "top": 355, "left": 245, "attrs": { "color": "red", "label": "LOCK 2" } },
+    { "type": "wokwi-led", "id": "lock3", "top": 395, "left": 245, "attrs": { "color": "red", "label": "LOCK 3" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "esp:3V3.1", "oled:VCC", "red", [] ],
+    [ "esp:GND.1", "oled:GND", "black", [] ],
+    [ "esp:7", "oled:SDA", "green", [] ],
+    [ "esp:10", "oled:SCL", "blue", [] ],
+
+    [ "esp:0", "door1:2", "green", [] ],
+    [ "door1:1", "esp:GND.1", "black", [] ],
+    [ "esp:1", "door2:2", "green", [] ],
+    [ "door2:1", "esp:GND.1", "black", [] ],
+    [ "esp:6", "door3:2", "green", [] ],
+    [ "door3:1", "esp:GND.1", "black", [] ],
+
+    [ "esp:3", "rlock1:1", "red", [] ],
+    [ "rlock1:2", "lock1:A", "red", [] ],
+    [ "lock1:C", "esp:GND.1", "black", [] ],
+    [ "esp:4", "rlock2:1", "red", [] ],
+    [ "rlock2:2", "lock2:A", "red", [] ],
+    [ "lock2:C", "esp:GND.1", "black", [] ],
+    [ "esp:5", "rlock3:1", "red", [] ],
+    [ "rlock3:2", "lock3:A", "red", [] ],
+    [ "lock3:C", "esp:GND.1", "black", [] ]
+  ],
+  "serialMonitor": {
+    "display": "terminal",
+    "newline": "crlf",
+    "convertEol": true
+  },
+  "dependencies": {}
+}

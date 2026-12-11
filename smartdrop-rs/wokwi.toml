@@ -1,0 +1,6 @@
+[wokwi]
+rfc2217ServerPort = 4000
+version = 1
+gdbServerPort = 3333
+elf = "target/riscv32imc-unknown-none-elf/release/smartdrop-rs"
+firmware = "target/riscv32imc-unknown-none-elf/release/smartdrop-rs"

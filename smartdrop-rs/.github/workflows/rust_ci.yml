@@ -1,0 +1,44 @@
+name: Continuous Integration
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**/README.md"
+  pull_request:
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  firmware:
+    name: ESP32-C3 firmware
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install nightly Rust and targets
+        uses: dtolnay/rust-toolchain@nightly
+        with:
+          target: riscv32imc-unknown-none-elf
+          components: rust-src, rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Build production-safe firmware (no simulated authorization)
+        run: cargo build --release --target riscv32imc-unknown-none-elf
+      - name: Build Wokwi-only firmware
+        run: cargo build --release --features wokwi-sim --target riscv32imc-unknown-none-elf
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+      - name: Run clippy on simulator firmware
+        run: cargo clippy --all-features --target riscv32imc-unknown-none-elf -- -D warnings
+
+  host-protocol-tests:
+    name: Protocol tests (host)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install nightly Rust
+        uses: dtolnay/rust-toolchain@nightly
+      - uses: Swatinem/rust-cache@v2
+      - name: Test allocation-free protocol parser
+        run: cargo test --lib --target x86_64-unknown-linux-gnu
