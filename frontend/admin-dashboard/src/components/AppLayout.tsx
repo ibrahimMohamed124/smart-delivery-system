@@ -42,7 +42,7 @@ export function AppLayout() {
     { label: "My profile", to: "/profile", icon: UserRound, badge: null },
     { label: "Lockers", to: "/lockers", icon: Boxes, badge: null },
     { label: "Devices", to: "/devices", icon: Monitor, badge: null },
-    { label: "Locker simulator", to: "/locker-simulator", icon: Cpu, badge: null },
+    { label: "Digital Twin", to: "/digital-twin", icon: Cpu, badge: null },
     { label: "Notifications", to: "/notifications", icon: Bell, badge: null },
     { label: "Audit Log", to: "/audit-log", icon: FileClock, badge: null },
   ];

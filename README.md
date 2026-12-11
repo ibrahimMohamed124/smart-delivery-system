@@ -40,6 +40,14 @@ SmartDrop is a full-stack delivery and smart-locker project. Customers place ord
 </p>
 <p align="center"><em>Notification and audit monitoring, read-only operations assistance, and locker simulation.</em></p>
 
+## Browser Digital Twin
+
+The admin dashboard includes a browser-only 3D SmartDrop Digital Twin at `/digital-twin`. It shows the three-compartment cabinet, hinged doors, ESP32-C3 board, OLED, QR scanner, MOSFET driver, solenoid locks, reed sensors, power modules, and signal wiring. Use assembled, cutaway, and exploded views, inspect component pin mappings, inject virtual sensor faults, and run local deposit/pickup/return cycles without Wokwi or a physical device.
+
+The browser simulation shares the pure `no_std` state-transition crate in `smartdrop-rs/crates/locker-core`. Build the WebAssembly version with `scripts/build-locker-wasm.ps1` (Windows) or `scripts/build-locker-wasm.sh` (POSIX). The UI falls back to its matching TypeScript runtime when the WASM artifact has not been built. Django QR authorization and order-confirmation workflows remain real backend API calls; local browser operations do not modify backend order state.
+
+Detailed setup, ABI and simulation limitations: [`docs/digital-twin-browser.md`](docs/digital-twin-browser.md).
+
 ## Architecture
 
 ```text
@@ -176,3 +184,8 @@ See [the portfolio deployment guide](docs/deployment-guide.md) for the required 
 ## License
 
 No license has been added yet. Contact the repository owner before reusing this project outside the training or portfolio context.
+
+
+## Embedded hardware and simulation (ESP32-C3 / Rust)
+
+The ESP32-C3 Embedded Rust firmware scaffold, Wokwi three-drawer bench circuit, proposed component list, pin map, safety notes, and manual test procedure are documented here: [Smart Locker Hardware & Simulation Blueprint](docs/hardware/smart-locker-hardware-and-simulation.md). The firmware project lives in [`smartdrop-rs/`](smartdrop-rs/README.md).

@@ -50,6 +50,9 @@ const PickupLocationsPage = lazy(() =>
 const LockerSimulatorPage = lazy(() =>
   import('./pages/LockerSimulatorPage').then((page) => ({ default: page.LockerSimulatorPage })),
 );
+const DigitalTwinPage = lazy(() =>
+  import('./pages/DigitalTwinPage').then((page) => ({ default: page.DigitalTwinPage })),
+);
 const ProfilePage = lazy(() =>
   import('./pages/ProfilePage').then((page) => ({ default: page.ProfilePage })),
 );
@@ -83,6 +86,7 @@ function App() {
                 <Route path="/orders/:publicId" element={<OrderDetailsPage />} />
                 <Route path="/lockers" element={<LockersPage />} />
                 <Route path="/devices" element={<DevicesPage />} />
+                <Route path="/digital-twin" element={<DigitalTwinPage />} />
                 <Route path="/locker-simulator" element={<LockerSimulatorPage />} />
                 <Route path="/notifications" element={<NotificationsPage />} />
                 <Route path="/audit-log" element={<AuditLogPage />} />

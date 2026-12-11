@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "product": "SmartDrop",
+  "profile": "three-drawer-prototype",
+  "notice": "Prototype visualization mapping based on the current hardware blueprint; verify the exact board revision and component datasheets before physical wiring or fabrication.",
+  "controller": {
+    "id": "esp32-c3-devkitm-1",
+    "model": "ESP32-C3-DevKitM-1",
+    "module": "ESP32-C3-MINI-1",
+    "processor": "RISC-V",
+    "pins": {
+      "drawer1_lock": 3,
+      "drawer2_lock": 4,
+      "drawer3_lock": 5,
+      "drawer1_door_sensor": 0,
+      "drawer2_door_sensor": 1,
+      "drawer3_door_sensor": 6,
+      "oled_sda": 7,
+      "oled_scl": 10,
+      "qr_uart_rx": 20,
+      "qr_uart_tx": 21
+    }
+  },
+  "drawers": [
+    {
+      "number": 1,
+      "lockGpio": 3,
+      "sensorGpio": 0,
+      "closedLevel": 0,
+      "lockActiveLevel": 1
+    },
+    {
+      "number": 2,
+      "lockGpio": 4,
+      "sensorGpio": 1,
+      "closedLevel": 0,
+      "lockActiveLevel": 1
+    },
+    {
+      "number": 3,
+      "lockGpio": 5,
+      "sensorGpio": 6,
+      "closedLevel": 0,
+      "lockActiveLevel": 1
+    }
+  ],
+  "components": [
+    {
+      "id": "oled-ssd1306",
+      "kind": "display",
+      "model": "SSD1306 128x64 I2C",
+      "sdaGpio": 7,
+      "sclGpio": 10,
+      "address": "0x3C"
+    },
+    {
+      "id": "qr-scanner",
+      "kind": "uart-scanner",
+      "model": "UART 2D QR scanner (exact model TBD)",
+      "rxGpio": 20,
+      "txGpio": 21
+    },
+    {
+      "id": "mosfet-driver",
+      "kind": "driver-board",
+      "channels": 3,
+      "inputs": [
+        3,
+        4,
+        5
+      ],
+      "model": "Logic-level protected low-side driver (exact model TBD)"
+    },
+    {
+      "id": "lock-power",
+      "kind": "power-supply",
+      "voltage": "TBD by selected lock datasheet"
+    },
+    {
+      "id": "buck-converter",
+      "kind": "dc-dc-converter",
+      "input": "TBD",
+      "output": "TBD by board and peripheral requirements"
+    },
+    {
+      "id": "flyback-diodes",
+      "kind": "inductive-protection",
+      "quantity": 3,
+      "model": "Flyback suppression diode (exact part TBD)",
+      "purpose": "One suppression element across each solenoid coil; confirm voltage/current rating and topology from the selected actuator and driver datasheets."
+    },
+    {
+      "id": "gate-resistors",
+      "kind": "gate-conditioning",
+      "quantity": 6,
+      "model": "Series gate resistors and gate pulldowns (values TBD)",
+      "purpose": "Gate series resistance and gate-to-ground pulldown per MOSFET channel; final values depend on the chosen transistor/driver design."
+    }
+  ],
+  "visualOnly": [
+    "electrical current",
+    "coil inductance",
+    "MOSFET thermal behavior",
+    "mechanical tolerances",
+    "real sensor readings"
+  ]
+}
